@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Scents &amp; Semiosis</title>
+    <meta
+      name="description"
+      content="Scents &amp; Semiosis, by Sam Kabo Ashwell: open old perfumes, relive the memories in them, and decide what each one means to you now. It runs in your browser."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="vorple.min.css" />
+    <link rel="stylesheet" href="scents.css" />
+  </head>
+  <body class="play">
+    <!-- site-header:start (written by jistevenson.com's npm run sync-header; edit it there, not here) -->
+    <header class="site-header">
+      <div class="site-wrap">
+        <a class="brand" href="https://jistevenson.com/">Jacob Stevenson</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="https://jistevenson.com/work/">Work</a>
+          <a href="https://jistevenson.com/lab/" aria-current="page">Lab</a>
+          <a href="https://jistevenson.com/talks/">Talks</a>
+          <a href="https://jistevenson.com/cv/">CV</a>
+          <a href="https://jistevenson.com/beyond/">About</a>
+        </nav>
+        <a class="header-search" href="https://jistevenson.com/search/" aria-label="Search jistevenson.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+        </a>
+        <a class="header-cta" href="https://jistevenson.com/book/">Book a call</a>
+      </div>
+    </header>
+    <!-- site-header:end -->
+    <!-- The game's menu, which scents/story.py puts here once the game has loaded and takes away once it begins -->
+    <nav class="subnav" aria-label="Scents &amp; Semiosis">
+      <div class="wrap" id="menu"></div>
+    </nav>
+
+    <!-- The game's page, laid out as the release's (Vorple's Haven interface) is: scents/screen.py writes the story
+         into #window0. The command line stays hidden, as the release hides it, but takes its line while the game
+         waits for a choice. -->
+    <main id="haven">
+      <div id="output">
+        <div id="window0" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div>
+      </div>
+
+      <form id="lineinput" class="force-hidden">
+        <label id="lineinput-prefix" for="lineinput-field">&gt;</label><input name="lineinput" id="lineinput-field" type="text" autocapitalize="none" />
+      </form>
+
+      <div id="loader">
+        <h2 id="loader-message">Loading</h2>
+        <div id="spinner">&#x2740;</div>
+      </div>
+    </main>
+
+    <script type="module" src="boot.js"></script>
+  </body>
+</html>

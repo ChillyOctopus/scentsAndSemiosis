@@ -1,0 +1,8 @@
+# Build output
+web/node_modules/
+web/dist/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/

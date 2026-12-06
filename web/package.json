@@ -1,0 +1,18 @@
+{
+  "name": "scents-web",
+  "private": true,
+  "type": "module",
+  "description": "Scents & Semiosis, Sam Kabo Ashwell's game, ported to Python, in jistevenson.com's colors and type: Pyodide runs it in the browser.",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node serve.mjs",
+    "test": "node test.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "playwright-core": "1.65.1",
+    "pyodide": "0.29.5"
+  }
+}
